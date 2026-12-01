@@ -71,7 +71,7 @@ html {
 
 html, body {
   min-height: 100vh;
-  background-color: #0b256b;
+  background: linear-gradient(180deg, #0b256b 0%, #10338f 20%, #0a2367 40%, #10338e 60%, #0b256b 100%);
 }
 
 body {
@@ -89,7 +89,6 @@ body {
   position: relative;
 }
 
-/* Uso de <footer> + #hds-global-footer + !important evita conflito com regras de <section> de outras páginas */
 #hds-global-footer.page-end-section {
   display: block !important;
   width: 100% !important;
