@@ -6,7 +6,6 @@
 }
 
 .body {
-  background-color: #0b132b;
   color: #ffffff;
 }
 
@@ -19,7 +18,6 @@
   padding: 40px 80px;
   min-height: calc(100vh - 100px);
   gap: 40px;
-  background: radial-gradient(circle at 75% 50%, #3b82f6 0%, #06184c 65%);
   box-sizing: border-box;
 }
 

@@ -14,7 +14,6 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f4f7f9;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0b318f, #031548);
 }
 
 .main-content {

@@ -3,33 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support - HDS Automação</title>
+  <title>Contatos - HDS Automação</title>
   <link rel="stylesheet" href="/css/contatos.css">
+  <link rel="icon" type="image/x-icon" href="/images/profilefinalv.png?v=2">
 </head>
 <body>
 
   <div id="header-placeholder"></div>
-  <script src="/js/header.js"></script> 
+  <script src="/js/header.js"></script>
 
- <section class="home">
-  <div class="home-container">
-    
-    <div class="home-text">
-      <span class="category">CONTATOS</span>
-      <h1>FALE CONOSCO</h1>
-      <h2>Telefone - (41) 3045-6704</h2>
-      <h2>Email - daxautomacaoindustrial@gmail.com</h2>
+  <!-- Hero -->
+  <section class="home">
+    <div class="home-container">
+      <div class="home-content">
+        <span class="category">FALE COM A NOSSA EQUIPE</span>
+        <h1>SUPORTE</h1>
+        <h2>Tem dúvidas sobre nossos produtos ou precisa de suporte técnico? Nossa equipe está pronta para ajudar.</h2>
+      </div>
+      <div class="home-image">
+        <img src="/images/dax2.jpg" alt="Equipe HDS Automação">
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulário + informações -->
+  <section class="contato-wrap">
+
+    <div class="contato-form-box">
+      <h2>Deixe sua mensagem</h2>
+      <p class="sub">Preencha o formulário e responderemos o mais rápido possível.</p>
+
+      <form id="form-contato" novalidate>
+        <div class="campo-grupo">
+          <div class="campo"><label for="c-nome">Nome*</label><input id="c-nome" type="text" required></div>
+          <div class="campo"><label for="c-empresa">Empresa*</label><input id="c-empresa" type="text" required></div>
+        </div>
+        <div class="campo-grupo">
+          <div class="campo"><label for="c-tel">Telefone*</label><input id="c-tel" type="tel" required></div>
+          <div class="campo"><label for="c-email">E-mail*</label><input id="c-email" type="email" required></div>
+        </div>
+        <div class="campo-grupo full">
+          <div class="campo"><label for="c-msg">Mensagem*</label><textarea id="c-msg" rows="5" required></textarea></div>
+        </div>
+        <p class="erro" id="c-erro" role="alert"></p>
+        <button type="submit" class="btn-primary">Enviar mensagem</button>
+      </form>
     </div>
 
-    <div class="home-image">
-      <img src="/images/dax.png" alt="dax">
-    </div>
+    <aside class="contato-info">
+      <h3>Informações</h3>
 
-  </div>
-</section>
+      <div class="info-item">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>R. Dona Bárbara Cid, 163 - Uberaba, Curitiba - PR</span>
+      </div>
+      <div class="info-item">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <a href="tel:+554130456704">(41) 3045-6704</a>
+      </div>
+      <div class="info-item">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:daxautomacaoindustrial@gmail.com">daxautomacaoindustrial@gmail.com</a>
+      </div>
 
-<!-- rodapé -->
+      <div class="mapa">
+        <iframe title="Localização HDS Automação" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=R.+Dona+B%C3%A1rbara+Cid,+163+-+Uberaba,+Curitiba+-+PR&output=embed"></iframe>
+      </div>
+    </aside>
+
+  </section>
+
+  <!-- rodapé -->
   <div id="footer-placeholder"></div>
-  <script src="/js/footer.js"></script> 
+  <script src="/js/footer.js"></script>
+
+  <script>
+    // Sem backend: monta a mensagem e abre o WhatsApp da empresa
+    document.getElementById('form-contato').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value.trim();
+      const erro = document.getElementById('c-erro');
+      const nome = v('c-nome'), empresa = v('c-empresa'), tel = v('c-tel'), email = v('c-email'), msg = v('c-msg');
+
+      if (!nome || !empresa || !tel || !email || !msg) {
+        erro.textContent = 'Preencha todos os campos obrigatórios.';
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        erro.textContent = 'Informe um e-mail válido.';
+        return;
+      }
+      erro.textContent = '';
+
+      const texto = `Olá! Meu nome é ${nome} (${empresa}).\nTelefone: ${tel}\nE-mail: ${email}\n\n${msg}`;
+      window.open('https://api.whatsapp.com/send/?phone=5541998431333&text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>

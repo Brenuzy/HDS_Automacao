@@ -1,5 +1,5 @@
 * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body { margin: 0; min-height: 100vh; color: #fff; background: linear-gradient(135deg, #0b318f, #031548); }
+body { margin: 0; min-height: 100vh; color: #fff; }
 .admin-main { max-width: 900px; margin: 0 auto; padding: 48px 20px; min-height: calc(100vh - 200px); }
 .admin-main h1 { margin: 0 0 8px; font-size: 1.8rem; }
 .admin-resumo { margin: 0 0 24px; opacity: .8; }

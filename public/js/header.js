@@ -1,93 +1,225 @@
 (function () {
   const headerHTML = `
-  <!-- Top Bar -->
-    <div class="top-bar">
-      <span>Soluções para automação industrial de alta performance</span>
-      <span class="region">Brasil (BRL R$)</span>
+<!-- Top Bar -->
+<div class="top-bar">
+  <span>Soluções para automação industrial de alta performance</span>
+  <span class="region">Com fornecimento da <a href="https://www.us.contrinex.com/" style="color: #a0aec0; text-decoration: underline;">Contrinex</a></span>
+</div>
+
+<!-- Header Principal -->
+<header class="header-container">
+  <div class="header-left">
+    <button type="button" class="menu-toggle" aria-label="Alternar menu" aria-expanded="false">
+      <span class="bar bar-top"></span>
+      <span class="bar bar-bottom"></span>
+    </button>
+
+    <div class="logo">
+      <a href="/"><img src="/images/logohdsv3.png" alt="Logo"></a>
     </div>
+  </div>
 
-    <!-- Header Principal -->
-    <header class="header-container">
-      <div class="header-left">
-        <button type="button" class="menu-toggle" aria-label="Alternar menu" aria-expanded="false">
-          <span class="bar bar-top"></span>
-          <span class="bar bar-bottom"></span>
-        </button>
+  <nav class="main-nav">
+    <ul>
+      <!-- PRODUTOS -->
+      <li class="has-mega">
+        <a href="/produtos">Produtos</a>
+        <div class="mega-menu" role="region" aria-label="Menu de Produtos">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <h4 class="mega-title">Catálogo</h4>
+              <ul>
+                <li><a href="/produtos">Todos os Produtos</a></li>
+                <li><a href="/pages/allproducts/5.html">Produto 5</a></li>
+                <li><a href="/pages/allproducts/6.html">Produto 6</a></li>
+                <li><a href="/pages/allproducts/7.html">Produto 7</a></li>
+              </ul>
+            </div>
 
-        <div class="logo">
-          <a href="/"><img src="/images/logohdsv3.png" alt="Logo"></a>
-        </div>
-      </div>
-      
-      <nav class="main-nav">
-        <ul>
-          <li><a href="/produtos">Produtos</a></li>
-          <li><a href="/solucoes">Soluções</a></li>
-          <li><a href="https://www.us.contrinex.com/pages/downloads/">Manuais</a></li>
-          <li><a href="/sobre">Sobre nós</a></li>
-          <li><a href="/admin" id="menu-admin" style="display: none;">Admin</a></li>
-        </ul>
-      </nav>
+            <div class="mega-col">
+              <h4 class="mega-title">Destaques</h4>
+              <ul>
+                <li><a href="/pages/allproducts/8.html">Produto 8</a></li>
+                <li><a href="/pages/allproducts/9.html">Produto 9</a></li>
+                <li><a href="/pages/allproducts/10.html">Produto 10</a></li>
+              </ul>
+            </div>
 
-      <!-- Ações do Header (Pesquisa, Perfil e Carrinho) -->
-      <div class="header-actions">
-        <div class="searchbar-box">
-          <svg class="searchbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" placeholder="Search for..." class="searchbar-input">
-        </div>
+            <div class="mega-col">
+              <h4 class="mega-title">Mais Modelos</h4>
+              <ul>
+                <li><a href="/pages/allproducts/11.html">Produto 11</a></li>
+                <li><a href="/pages/allproducts/12.html">Produto 12</a></li>
+              </ul>
+            </div>
 
-        <a href="/login" class="profile-btn" aria-label="Perfil">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </a>
-
-        <a href="/cart" class="cart-link" id="btn-abrir-carrinho" aria-label="Carrinho de Compras">
-          <div class="cart-button">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-              <circle cx="9" cy="20" r="1" fill="currentColor"></circle>
-              <circle cx="18" cy="20" r="1" fill="currentColor"></circle>
-            </svg>
-            <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+            <div class="mega-col">
+              <h4 class="mega-title">Compra &amp; Carrinho</h4>
+              <ul>
+                <li><a href="/cart">Meu Carrinho</a></li>
+                <li><a href="/compra">Finalizar Compra</a></li>
+              </ul>
+            </div>
           </div>
-        </a>
-      </div>
-  </header>
-
-  <!-- ================= GAVETA LATERAL DO CARRINHO ================= -->
-  <div class="cart-overlay" id="cart-overlay"></div>
-
-  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
-    <div class="cart-drawer-header">
-      <div class="cart-drawer-title">
-        <div class="cart-title-row">
-          <h3>SEU CARRINHO</h3>
-          <span class="cart-count-pill" id="cart-count-pill" style="display: none;"></span>
         </div>
-        <span class="cart-user-tag" id="cart-user-tag"></span>
-      </div>
-      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Fechar carrinho">&times;</button>
+      </li>
+
+      <!-- SOLUÇÕES -->
+      <li class="has-mega">
+        <a href="/solucoes">Soluções</a>
+        <div class="mega-menu" role="region" aria-label="Menu de Soluções">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <h4 class="mega-title">Soluções HDS</h4>
+              <ul>
+                <li><a href="/solucoes">Ver Soluções</a></li>
+                <li><a href="/produtos">Ver Produtos</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-title">Atendimento</h4>
+              <ul>
+                <li><a href="/contatos">Contato</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- MANUAIS -->
+      <li class="has-mega">
+        <a href="https://www.us.contrinex.com/pages/downloads/" target="_blank" rel="noopener">Manuais</a>
+        <div class="mega-menu" role="region" aria-label="Menu de Manuais">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <h4 class="mega-title">Downloads Contrinex</h4>
+              <ul>
+                <li><a href="https://www.us.contrinex.com/pages/downloads/" target="_blank" rel="noopener">Central de Downloads</a></li>
+                <li><a href="https://www.us.contrinex.com/" target="_blank" rel="noopener">Site Contrinex</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-title">Suporte</h4>
+              <ul>
+                <li><a href="/contatos">Fale Conosco</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- SOBRE NÓS -->
+      <li class="has-mega">
+        <a href="/sobre">Sobre nós</a>
+        <div class="mega-menu" role="region" aria-label="Menu Sobre nós">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <h4 class="mega-title">Institucional</h4>
+              <ul>
+                <li><a href="/sobre">Sobre a HDS</a></li>
+                <li><a href="/contatos">Contato</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-title">Conta</h4>
+              <ul>
+                <li><a href="/perfil">Perfil</a></li>
+                <li><a href="/login">Login</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- ADMIN -->
+      <li class="has-mega" id="menu-admin-item" style="display: none;">
+        <a href="/admin" id="menu-admin">Admin</a>
+        <div class="mega-menu" role="region" aria-label="Menu Admin">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <h4 class="mega-title">Painel</h4>
+              <ul>
+                <li><a href="/admin">Painel Admin</a></li>
+                <li><a href="/produtos">Produtos</a></li>
+              </ul>
+            </div>
+
+            <div class="mega-col">
+              <h4 class="mega-title">Pedidos</h4>
+              <ul>
+                <li><a href="/compra">Compras</a></li>
+                <li><a href="/cart">Carrinho</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Ações do Header (Pesquisa, Perfil e Carrinho) -->
+  <div class="header-actions">
+    <div class="searchbar-box">
+      <svg class="searchbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" placeholder="Search for..." class="searchbar-input">
     </div>
 
-    <div class="cart-drawer-body" id="cart-drawer-body">
-      <p class="cart-status-msg">Carregando itens...</p>
-    </div>
+    <a href="/login" class="profile-btn" aria-label="Perfil">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </a>
 
-    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
-      <div class="cart-subtotal-row">
-        <span>Subtotal</span>
-        <strong id="cart-subtotal">R$ 0,00</strong>
+    <a href="/cart" class="cart-link" id="btn-abrir-carrinho" aria-label="Carrinho de Compras">
+      <div class="cart-button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          <circle cx="9" cy="20" r="1" fill="currentColor"></circle>
+          <circle cx="18" cy="20" r="1" fill="currentColor"></circle>
+        </svg>
+        <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
       </div>
-      <a href="/compra" class="cart-checkout-btn">Finalizar Compra</a>
+    </a>
+  </div>
+</header>
+
+<!-- ================= GAVETA LATERAL DO CARRINHO ================= -->
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer-header">
+    <div class="cart-drawer-title">
+      <div class="cart-title-row">
+        <h3>SEU CARRINHO</h3>
+        <span class="cart-count-pill" id="cart-count-pill" style="display: none;"></span>
+      </div>
+      <span class="cart-user-tag" id="cart-user-tag"></span>
     </div>
-  </aside>
+    <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Fechar carrinho">&times;</button>
+  </div>
+
+  <div class="cart-drawer-body" id="cart-drawer-body">
+    <p class="cart-status-msg">Carregando itens...</p>
+  </div>
+
+  <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+    <div class="cart-subtotal-row">
+      <span>Subtotal</span>
+      <strong id="cart-subtotal">R$ 0,00</strong>
+    </div>
+    <a href="/compra" class="cart-checkout-btn">Finalizar Compra</a>
+  </div>
+</aside>
 
 <style>
+
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -198,11 +330,13 @@
   box-sizing: border-box;
 }
 
-.main-nav ul {
+/* Centralizado na header independente de aparecer ou não a aba Admin */
+.main-nav > ul {
   position: absolute;
   left: 50%;
   transform: translate(-50%, 0);
   display: flex;
+  align-items: center;
   gap: 50px;
   list-style: none;
   margin: 0;
@@ -213,44 +347,37 @@
     opacity 0.25s ease;
 }
 
-.header-container.is-sticky:not(.menu-open) .main-nav ul {
+.header-container.is-sticky:not(.menu-open) .main-nav > ul {
   transform: translate(-50%, -35px);
   opacity: 0;
   pointer-events: none;
 }
 
-.main-nav ul li a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.main-nav a {
+/* Textos dos links principais no formato original */
+.main-nav > ul > li > a {
   display: inline-block;
   text-align: center;
-  justify-content: center;
-  margin: 0 auto;
   color: #ffffff;
   text-decoration: none;
   font-size: 15px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  transition: all 0.3s ease;
+  white-space: nowrap;
   position: relative;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
-.main-nav a:hover {
-  transform: scale(1.4);
+.main-nav > ul > li:hover > a,
+.main-nav > ul > li > a:hover,
+.main-nav > ul > li > a.active {
   color: #ffffff;
   font-weight: bold;
   text-shadow: 0 0 10px rgba(0, 168, 255, 0.8), 0 0 20px rgba(0, 168, 255, 0.4);
-  border-color: #00a8ff;
-  border-radius: 16px;
 }
 
-.main-nav a::after {
-  content: '';
+.main-nav > ul > li > a::after {
+  content: "";
   position: absolute;
   left: 50%;
   bottom: -4px;
@@ -258,32 +385,118 @@
   height: 2px;
   background: linear-gradient(to right, transparent, #ffffff 15%, #ffffff 85%, transparent);
   box-shadow: 0 0 8px #ffffff;
-  transition: all 0.5s ease;
+  transition: all 0.4s ease;
   transform: translateX(-50%);
   opacity: 0;
 }
 
-.main-nav a:hover::after {
+.main-nav > ul > li:hover > a::after,
+.main-nav > ul > li > a:hover::after,
+.main-nav > ul > li > a.active::after {
   width: 100%;
   opacity: 1;
 }
 
-.main-nav a:active {
-  transform: scale(1);
-  color: #ffffff;
-  transition: transform 0.1s ease;
+/* Mega Menu anexado à base da header e ocupando toda a largura */
+.mega-menu {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  background: linear-gradient(115deg, #051647 0%, #0a2873 48%, #0f3b96 82%, #194fb3 100%);
+  box-shadow: 0 20px 45px rgba(2, 8, 28, 0.65);
+  border-top: 1px solid rgba(125, 211, 252, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  z-index: 999;
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.2s ease;
 }
 
-.main-nav a:active::after {
-  width: 120%;
-  height: 3px;
-  box-shadow: 0 0 16px #ffffff, 0 0 25px #00a8ff;
-  transition: all 0.1s ease;
+.mega-menu::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+}
+
+.main-nav > ul > li.has-mega:hover .mega-menu,
+.main-nav > ul > li.has-mega:focus-within .mega-menu {
   opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mega-menu-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 40px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  text-align: left;
+}
+
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Textos do mega menu no formato limpo, sem caixa-alta exagerada */
+.mega-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.mega-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mega-col ul li a {
+  display: inline-block;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.mega-col ul li a::after {
+  display: none;
+}
+
+.mega-col ul li a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: translateX(3px);
 }
 
 .active {
-  transform: scale(1.5);
+  transform: scale(1.15);
   color: #00a8ff;
   font-weight: bold;
   text-shadow: 0 0 10px rgba(0, 168, 255, 0.8), 0 0 20px rgba(0, 168, 255, 0.4);
@@ -725,7 +938,7 @@
   padding: 13px 16px;
   box-sizing: border-box;
   background-color: transparent;
-  border: 1px solid #ffffff;
+  border: 2px solid #ffffff;
   color: #ffffff;
   text-align: center;
   text-decoration: none;
@@ -737,7 +950,8 @@
 }
 
 .cart-checkout-btn:hover {
-  background-color: #0086cc;
+  background-color: #ffffff;
+  color: #000000;
   box-shadow: 0 6px 20px rgba(0, 168, 255, 0.45);
 }
 
@@ -783,36 +997,109 @@
 }
 
 @keyframes slideInLeft {
-  from { transform: translateX(-120%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 @keyframes slideOutLeft {
-  from { transform: translateX(0); opacity: 1; }
-  to { transform: translateX(-120%); opacity: 0; }
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
 }
 
 /* ================= RESPONSIVIDADE DO HEADER ================= */
+@media (max-width: 1200px) {
+  .main-nav > ul {
+    gap: 28px;
+  }
+
+  .main-nav > ul > li > a {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 1024px) {
-  .header-container { padding: 0 24px; }
-  .main-nav ul { gap: 28px; }
-  .main-nav a { font-size: 13px; }
-  .searchbar-box { max-width: 140px; }
+  .header-container {
+    padding: 0 24px;
+  }
+
+  .main-nav > ul {
+    gap: 20px;
+  }
+
+  .main-nav > ul > li > a {
+    font-size: 12px;
+  }
+
+  .searchbar-box {
+    max-width: 135px;
+  }
+
+  .mega-menu-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 24px;
+    gap: 24px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 768px) {
-  .top-bar { padding: 12px 20px; font-size: 11px; }
-  .header-container { padding: 12px 20px; }
-  .logo img { max-height: 24px; transform: scale(1.5); }
-  .main-nav { padding: 20px 0; }
-  .main-nav ul { gap: 18px; }
-  .main-nav a { font-size: 12px; }
-  .searchbar-box { display: none; }
+  .top-bar {
+    padding: 12px 20px;
+    font-size: 11px;
+  }
+
+  .header-container {
+    padding: 12px 20px;
+  }
+
+  .logo img {
+    max-height: 24px;
+    transform: scale(1.5);
+  }
+
+  .main-nav {
+    padding: 20px 0;
+  }
+
+  .main-nav > ul {
+    gap: 18px;
+  }
+
+  .main-nav > ul > li > a {
+    font-size: 12px;
+  }
+
+  .searchbar-box {
+    display: none;
+  }
+
+  .mega-menu {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
-  .top-bar { flex-direction: column; gap: 4px; text-align: center; padding: 10px 16px; }
-  .main-nav ul {
+  .top-bar {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    padding: 10px 16px;
+  }
+
+  .main-nav > ul {
     position: fixed;
     top: 62px;
     left: 0;
@@ -827,11 +1114,13 @@
     opacity: 0;
     pointer-events: none;
   }
-  .header-container.menu-open .main-nav ul {
+
+  .header-container.menu-open .main-nav > ul {
     opacity: 1;
     pointer-events: auto;
     transform: none;
   }
+
   .menu-toggle {
     width: 36px;
     height: 36px;
@@ -840,9 +1129,13 @@
     pointer-events: auto;
     transform: translateX(0);
   }
-  .logo img { max-height: 22px; transform: scale(1.3); }
+
+  .logo img {
+    max-height: 22px;
+    transform: scale(1.3);
+  }
 }
-</style>
+  </style>
   `;
 
   let ultimoAdicionadoId = null;
@@ -1377,18 +1670,20 @@
     botao.setAttribute("href", localStorage.getItem("token") ? "/perfil" : "/login");
   }
 
-  function verificarPermissaoAdmin() {
-    var usuario = JSON.parse(localStorage.getItem("usuario"));
-    var menuAdmin = document.getElementById("menu-admin");
+function verificarPermissaoAdmin() {
+  var usuario = JSON.parse(localStorage.getItem("usuario"));
+  var menuAdminItem = document.getElementById("menu-admin-item");
+  var menuAdmin = document.getElementById("menu-admin");
 
-    if (menuAdmin) {
-      if (usuario && usuario.perfil === "admin") {
-        menuAdmin.style.display = "inline-block";
-      } else {
-        menuAdmin.style.display = "none";
-      }
+  if (menuAdminItem) {
+    if (usuario && usuario.perfil === "admin") {
+      menuAdminItem.style.display = "list-item";
+      if (menuAdmin) menuAdmin.style.display = "inline-block";
+    } else {
+      menuAdminItem.style.display = "none";
     }
   }
+}
 
   function exibirBoasVindas() {
     const nomeUsuario = sessionStorage.getItem("boasVindas");
