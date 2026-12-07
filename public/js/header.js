@@ -397,75 +397,96 @@
   opacity: 1;
 }
 
-/* Mega Menu anexado à base da header e ocupando toda a largura */
+/* ================= MEGA MENU (EMBAIXO DO RESPECTIVO ITEM EM HOVER) ================= */
+.main-nav > ul > li.has-mega {
+  position: relative;
+}
+
 .mega-menu {
-  position: fixed;
-  left: 0;
-  width: 100vw;
-  background: linear-gradient(115deg, #051647 0%, #0a2873 48%, #0f3b96 82%, #194fb3 100%);
-  box-shadow: 0 20px 45px rgba(2, 8, 28, 0.65);
-  border-top: 1px solid rgba(125, 211, 252, 0.16);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  width: max-content;
+  max-width: min(92vw, 1200px);
+  margin-top: 14px;
+  background: linear-gradient(135deg, rgba(20,36,85, 0.9), rgba(31, 76, 151, 0.9));
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 24px 50px rgba(2, 7, 24, 0.75);
+  box-sizing: border-box;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px);
   pointer-events: none;
   z-index: 999;
   transition:
-    opacity 0.2s ease,
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.2s ease;
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.18s ease;
 }
 
 .mega-menu::before {
   content: "";
   position: absolute;
-  top: -32px;
+  top: -18px;
   left: 0;
   width: 100%;
-  height: 32px;
+  height: 18px;
 }
 
 .main-nav > ul > li.has-mega:hover .mega-menu,
 .main-nav > ul > li.has-mega:focus-within .mega-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
 
 .mega-menu-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 28px 40px 32px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  display: inline-flex;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 100%;
+  padding: 24px 32px 28px;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .mega-col {
   display: flex;
   flex-direction: column;
+  width: max-content;
+  flex: 0 0 auto;
   gap: 10px;
-  min-width: 0;
+  padding: 0 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-sizing: border-box;
 }
 
-/* Textos do mega menu no formato limpo, sem caixa-alta exagerada */
+.mega-col:first-child {
+  padding-left: 0;
+}
+
+.mega-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
 .mega-title {
-  margin: 0 0 4px 0;
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0.2px;
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  line-height: 1.35;
   color: #ffffff;
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
 
 .mega-col ul {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -473,15 +494,18 @@
 
 .mega-col ul li a {
   display: inline-block;
-  padding: 2px 0;
-  font-size: 13px;
+  padding: 1px 0;
+  font-size: 16px;
   font-weight: 400;
+  line-height: 1.4;
   text-transform: none;
-  letter-spacing: normal;
-  white-space: normal;
-  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   transition: color 0.16s ease, transform 0.16s ease;
+  animation: footerBeamPulse 3.5s ease-in-out infinite;
+
 }
 
 .mega-col ul li a::after {
@@ -490,8 +514,7 @@
 
 .mega-col ul li a:hover {
   color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
   transform: translateX(3px);
 }
 
@@ -1047,11 +1070,15 @@
   }
 
   .mega-menu-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-wrap: wrap;
     padding: 24px;
-    gap: 24px;
+    gap: 20px;
     max-height: 75vh;
     overflow-y: auto;
+  }
+
+  .mega-col {
+    padding: 0 20px 0 0;
   }
 }
 
@@ -1135,6 +1162,18 @@
     transform: scale(1.3);
   }
 }
+
+@keyframes footerBeamPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scaleX(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.02);
+  }
+}
+
   </style>
   `;
 
